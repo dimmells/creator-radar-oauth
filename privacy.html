@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Radar — Privacy Policy</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #EEF1F6; color: #0F1320;
+           max-width: 680px; margin: 0 auto; padding: 32px 20px; line-height: 1.55; }
+    h1 { font-size: 1.6rem; } h2 { font-size: 1.15rem; margin-top: 1.6em; }
+    a { color: #3D5AFE; }
+  </style>
+</head>
+<body>
+  <h1>Creator Radar — Privacy Policy</h1>
+  <p>Last updated: December 9, 2026</p>
+
+  <p>Creator Radar is a personal mobile app that shows analytics for the user's own
+  short videos across platforms. It has no backend server and is not distributed publicly.</p>
+
+  <h2>What data the app accesses</h2>
+  <p>After you sign in with Google and grant access, the app reads, in read-only mode:</p>
+  <ul>
+    <li>your YouTube channel name, avatar and channel ID
+      (scope <code>youtube.readonly</code>);</li>
+    <li>your videos' titles, thumbnails, publish dates and public counters;</li>
+    <li>YouTube Analytics reports for your channel: views, watch time, likes, comments,
+      shares, audience retention and traffic sources
+      (scope <code>yt-analytics.readonly</code>).</li>
+  </ul>
+  <p>The app never uploads, edits or deletes anything on YouTube.</p>
+
+  <h2>Where the data is stored</h2>
+  <p>All data is stored only on your device: statistics in a local database, OAuth tokens
+  in the device's secure storage (Keychain / Keystore). Nothing is sent to the developer
+  or to any third party. The only network requests go directly to Google's APIs.</p>
+
+  <h2>Removing your data</h2>
+  <p>Disconnecting a channel in the app deletes its data from the device and revokes the
+  access token at Google. Deleting the app deletes all its data. You can also revoke access
+  at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+
+  <h2>Google API Services</h2>
+  <p>Creator Radar's use of information received from Google APIs adheres to the
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API
+  Services User Data Policy</a>, including the Limited Use requirements. The app also uses
+  YouTube API Services; see the
+  <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
+  <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+
+  <h2>Contact</h2>
+  <p>Questions: open an issue at
+  <a href="https://github.com/dimmells/creator-radar-oauth/issues">github.com/dimmells/creator-radar-oauth</a>.</p>
+</body>
+</html>
