@@ -1,26 +1,77 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
   <meta name="referrer" content="no-referrer">
   <title>Creator Radar</title>
+  <script>
+    // Also the OAuth redirect target: providers only accept https redirect
+    // URIs, so a sign-in response (code / error / state) is handed straight to
+    // the app's scheme. Nothing is stored or sent anywhere else.
+    (function () {
+      var params = new URLSearchParams(location.search + '&' + location.hash.slice(1));
+      if (params.has('code') || params.has('error') || params.has('state')) {
+        window.relayTarget = 'creatorradar://oauth' + location.search + location.hash;
+        location.replace(window.relayTarget);
+      }
+    })();
+  </script>
   <style>
-    body { font-family: system-ui, sans-serif; background: #EEF1F6; color: #0F1320;
-           display: grid; place-items: center; min-height: 100vh; margin: 0; }
-    a { color: #3D5AFE; font-weight: 600; }
+    :root { --bg: #EEF1F6; --ink: #0F1320; --muted: #5B6275; --accent: #3D5AFE;
+            --glass: rgba(255,255,255,.58); --edge: rgba(255,255,255,.9); }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0E1015; --ink: #F2F4FA; --muted: #9AA1B4; --accent: #7C90FF;
+              --glass: rgba(255,255,255,.06); --edge: rgba(255,255,255,.12); }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font-family: system-ui, -apple-system, sans-serif;
+           background: radial-gradient(1200px 600px at 20% -10%, rgba(61,90,254,.18), transparent 60%), var(--bg);
+           color: var(--ink); line-height: 1.55; }
+    main { max-width: 720px; margin: 0 auto; padding: 56px 20px 40px; }
+    .logo { width: 56px; height: 56px; border-radius: 16px; background: var(--accent);
+            display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 20px; }
+    h1 { font-size: 2rem; margin: 20px 0 8px; letter-spacing: -.02em; }
+    .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 32px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--glass); border: 1px solid var(--edge); border-radius: 20px;
+            padding: 18px; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .card h2 { font-size: 1rem; margin: 0 0 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+    .note { margin-top: 32px; color: var(--muted); font-size: .95rem; }
+    a { color: var(--accent); font-weight: 600; }
+    footer { margin-top: 40px; font-size: .9rem; color: var(--muted); }
+    #relay { display: none; }
+    .relaying #about { display: none; }
+    .relaying #relay { display: grid; place-items: center; min-height: 100vh; padding: 20px; text-align: center; }
   </style>
 </head>
 <body>
-  <p>Повертаємось у Creator Radar… <a id="open" href="#">Відкрити застосунок</a></p>
+  <div id="relay"><p>Returning to Creator Radar… <a id="open" href="#">Open the app</a></p></div>
+  <main id="about">
+    <div class="logo">CR</div>
+    <h1>Creator Radar</h1>
+    <p class="lead">Personal analytics for short videos — YouTube Shorts, Instagram Reels,
+      Facebook Reels, TikTok and Threads — in one place.</p>
+    <div class="grid">
+      <div class="card"><h2>Projects</h2><p>Group channels and accounts of one brand and see their videos together.</p></div>
+      <div class="card"><h2>Every platform</h2><p>Views, likes, comments and shares of each video, per platform and in total.</p></div>
+      <div class="card"><h2>Growth over time</h2><p>Daily views, average watch time and audience retention where the platform provides them.</p></div>
+      <div class="card"><h2>Private by design</h2><p>Read-only access. No server: data and tokens stay on the device.</p></div>
+    </div>
+    <p class="note">Creator Radar is a personal app and is not published in app stores.
+      It uses the YouTube API Services, Meta, Threads and TikTok APIs in read-only mode.</p>
+    <footer>
+      <a href="privacy.html">Privacy Policy</a> ·
+      <a href="https://github.com/dimmells/creator-radar-oauth/issues">Contact</a>
+    </footer>
+  </main>
   <script>
-    // OAuth redirect target for Creator Radar. Providers only accept https
-    // redirect URIs; this page hands the code (query) to the app's scheme.
-    // Nothing is stored or sent anywhere else.
-    var target = 'creatorradar://oauth' + location.search + location.hash;
-    document.getElementById('open').href = target;
-    location.replace(target);
+    if (window.relayTarget) {
+      document.body.className = 'relaying';
+      document.getElementById('open').href = window.relayTarget;
+    }
   </script>
 </body>
 </html>
