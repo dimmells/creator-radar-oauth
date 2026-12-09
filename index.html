@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Creator Radar</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #EEF1F6; color: #0F1320;
+           display: grid; place-items: center; min-height: 100vh; margin: 0; }
+    a { color: #3D5AFE; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <p>Повертаємось у Creator Radar… <a id="open" href="#">Відкрити застосунок</a></p>
+  <script>
+    // OAuth redirect target for Creator Radar. Providers only accept https
+    // redirect URIs; this page hands the code (query) to the app's scheme.
+    // Nothing is stored or sent anywhere else.
+    var target = 'creatorradar://oauth' + location.search + location.hash;
+    document.getElementById('open').href = target;
+    location.replace(target);
+  </script>
+</body>
+</html>
